@@ -45,7 +45,6 @@ jobs:
         with:
           name: integration-test-reports
           path: service/target/failsafe-reports/
-
   release:
     name: Pre-release executable
     needs: build-and-test
@@ -65,7 +64,7 @@ jobs:
       - name: Package executable JAR
         run: ./mvnw -B package -DskipTests
 
-            - name: Publish GitHub pre-release
+      - name: Publish GitHub pre-release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
